@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2C5F2D">
+<title>Campus Waste Monitoring System</title>
+<style>
+:root{--bg:#F4F8F1;--card:#fff;--ink:#1F2A20;--mute:#5B6B5D;--g:#2C5F2D;--g2:#EAF3E1;--line:#DCE6D5;--pb:#FDE9A8;--pt:#7A5A00;--cb:#CFE8C4;--ct:#1E6B2E;--bar:#3E8E41;--btn:#2C5F2D;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A13;--card:#1B261C;--ink:#EAF3E1;--mute:#9DB09F;--g:#8FCB8F;--g2:#233524;--line:#2C3E2D;--pb:#4A3C0F;--pt:#F2D27A;--cb:#1F4A22;--ct:#9BDB9B;--bar:#6FB36F}}
+:root[data-theme="dark"]{--bg:#121A13;--card:#1B261C;--ink:#EAF3E1;--mute:#9DB09F;--g:#8FCB8F;--g2:#233524;--line:#2C3E2D;--pb:#4A3C0F;--pt:#F2D27A;--cb:#1F4A22;--ct:#9BDB9B;--bar:#6FB36F}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+[hidden]{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 12px;color:var(--g)}h3{margin:0 0 10px;font-size:16px;color:var(--g)}
+.btn{background:var(--btn);color:#fff;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:var(--g2);color:var(--g)}.btn.sm{padding:6px 10px;font-size:13px;border-radius:9px}.btn.red{background:#B3382F}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#1E4620,#2C5F2D 60%,#3E8E41)}
+#login .box{background:var(--card);border-radius:22px;padding:26px;width:100%;max-width:380px}
+.logo{font-size:40px;text-align:center}.tabs{display:flex;gap:6px;background:var(--g2);padding:4px;border-radius:12px;margin:14px 0}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}
+.tabs button.on{background:var(--btn);color:#fff}.err{color:#B3382F;font-size:13px;min-height:18px;margin-top:8px}
+header{background:#2C5F2D;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}
+header b{font-size:16px}.chip{font-size:13px;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:99px}
+.hero{background:linear-gradient(135deg,#1E4620,#3E8E41);color:#fff;border-radius:20px;padding:22px;margin-bottom:14px}
+.hero h1{margin:0 0 4px;font-size:26px}.hero p{margin:0;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{font-size:24px;color:var(--g);display:block}.stat span{font-size:13px;color:var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}th{color:var(--mute);font-size:12px;text-transform:uppercase}
+.badge{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}.Pending{background:var(--pb);color:var(--pt)}.Cleaned{background:var(--cb);color:var(--ct)}
+.bar{display:grid;grid-template-columns:110px 1fr 56px;gap:8px;align-items:center;margin:8px 0;font-size:14px}.track{background:var(--g2);border-radius:99px;height:14px;overflow:hidden}.track i{display:block;height:100%;background:var(--bar);border-radius:99px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;border:0;background:none;padding:9px 0 8px;font:inherit;font-size:12px;color:var(--mute);cursor:pointer}nav button span{display:block;font-size:20px}nav button.on{color:var(--g);font-weight:700}
+.muted{color:var(--mute);font-size:13px}.empty{text-align:center;color:var(--mute);padding:18px}
+@media print{header,nav,.noprint{display:none!important}.view:not(#v-report){display:none!important}body{background:#fff;color:#000}.card{border:0}.wrap{padding:0}}
+</style></head><body>
+
+<div id="login"><div class="box">
+<div class="logo">♻️</div>
+<h2 style="text-align:center;font-size:20px;margin-bottom:2px">Campus Waste Monitor</h2>
+<p class="muted" style="text-align:center;margin:0">Please log in to continue</p>
+<div class="tabs"><button id="rS" class="on">Student</button><button id="rA">Admin</button></div>
+<label for="nm">Your name</label><input id="nm" placeholder="e.g. Aarav" autocomplete="name">
+<div id="pwBox" hidden><label for="pw">Admin password</label><input id="pw" type="text" autocomplete="off" style="-webkit-text-security:disc" placeholder="Enter password"></div>
+<div class="err" id="err"></div>
+<button class="btn" id="go" style="width:100%;margin-top:6px">Log in</button>
+</div></div>
+
+<div id="app" hidden>
+<header><b>♻️ Campus Waste Monitor</b><span><span class="chip" id="who"></span> <button class="btn sm alt" id="out">Log out</button></span></header>
+<div class="wrap">
+
+<section class="view" id="v-home">
+<div class="hero"><h1 id="greet"></h1><p id="clock"></p></div>
+<div class="grid" id="stats"></div>
+<div class="card"><h3>Recent records</h3><div class="tw" id="recent"></div></div>
+<div class="row noprint"><button class="btn" data-go="records">+ Add a record</button><button class="btn alt" data-go="charts">View charts</button></div>
+</section>
+
+<section class="view" id="v-records" hidden>
+<div class="card"><h2 id="fTitle">Add waste record</h2>
+<div class="row"><div><label for="loc">Location</label><input id="loc" list="locs" placeholder="e.g. Canteen"><datalist id="locs"><option>Canteen<option>Hostel Block A<option>Library<option>Main Gate<option>Admin Block<option>Sports Ground</datalist></div>
+<div><label for="typ">Waste type</label><select id="typ"><option>Food Waste<option>Plastic<option>Paper<option>Glass<option>E-Waste<option>Other</select></div></div>
+<div class="row"><div><label for="qty">Quantity (kg)</label><input id="qty" type="number" min="0.1" step="0.1" placeholder="e.g. 15"></div>
+<div id="stWrap" hidden><label for="sts">Status</label><select id="sts"><option>Pending<option>Cleaned</select></div></div>
+<div class="err" id="fErr"></div>
+<div class="row" style="margin-top:6px"><button class="btn" id="save">Submit</button><button class="btn alt" id="cancel" hidden>Cancel edit</button></div></div>
+<div class="card"><h2>All records</h2>
+<div class="row"><input id="q" placeholder="Search location or type"><select id="fs"><option value="">All status<option>Pending<option>Cleaned</select></div>
+<div class="tw" style="margin-top:8px" id="tbl"></div></div>
+</section>
+
+<section class="view" id="v-charts" hidden>
+<div class="card"><h2>Waste by type (kg)</h2><div id="c1"></div></div>
+<div class="card"><h2>Waste by location (kg)</h2><div id="c2"></div></div>
+<div class="card"><h2>Status split (records)</h2><div id="c3"></div></div>
+</section>
+
+<section class="view" id="v-report" hidden>
+<div class="card"><h2>Campus Waste Report</h2><p class="muted" id="rMeta"></p><div class="grid" id="rStats"></div><div class="tw" id="rTbl"></div></div>
+<div class="row noprint"><button class="btn" id="csv">⬇ Export CSV</button><button class="btn alt" id="copy">Copy CSV</button><button class="btn alt" id="prt">🖨 Print report</button></div>
+<p class="muted noprint" id="note"></p>
+</section>
+
+</div>
+<nav><button data-go="home" class="on"><span>🏠</span>Home</button><button data-go="records"><span>📝</span>Records</button><button data-go="charts"><span>📊</span>Charts</button><button data-go="report"><span>📄</span>Report</button></nav>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mem={};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
+const ADMIN_PW="🙃🙃";
+let role="student",user=null,editId=null,recs=null;
+try{recs=JSON.parse(ls.get("wms_recs")||"null")}catch(e){}
+try{user=JSON.parse(ls.get("wms_user")||"null")}catch(e){}
+if(!Array.isArray(recs)){
+  const d=h=>new Date(Date.now()-h*36e5).toISOString();
+  recs=[["Canteen","Food Waste",15,"Pending",2],["Hostel Block A","Plastic",6,"Cleaned",20],["Library","Paper",4,"Pending",30],["Main Gate","Plastic",3.5,"Cleaned",50],["Canteen","Food Waste",12,"Cleaned",74],["Sports Ground","Glass",2,"Pending",5]]
+   .map((r,i)=>({id:i+1,ts:d(r[4]),loc:r[0],type:r[1],qty:r[2],status:r[3],by:"Sample"}));
+  ls.set("wms_recs",JSON.stringify(recs));
+}
+const save=()=>ls.set("wms_recs",JSON.stringify(recs));
+const fmt=t=>new Date(t).toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const isAdmin=()=>user&&user.role==="admin";
+
+/* ---------- login ---------- */
+function setRole(r){role=r;$("#rS").classList.toggle("on",r==="student");$("#rA").classList.toggle("on",r==="admin");$("#pwBox").hidden=r!=="admin";$("#err").textContent=""}
+$("#rS").onclick=()=>setRole("student");$("#rA").onclick=()=>setRole("admin");
+function login(){
+  const name=$("#nm").value.trim();
+  if(!name){$("#err").textContent="Please enter your name.";return}
+  if(role==="admin"&&(($("#pw").value.match(/\u{1F643}/gu)||[]).length!==2||$("#pw").value.replace(/\u{1F643}|[\uFE0F\u200B-\u200D\s]/gu,"")!=="")){$("#err").textContent="Wrong admin password. It is two 🙃 emojis.";return}
+  user={name:name.slice(0,30),role};ls.set("wms_user",JSON.stringify(user));$("#pw").value="";start();
+}
+$("#go").onclick=login;$("#pw").onkeydown=$("#nm").onkeydown=e=>{if(e.key==="Enter")login()};
+$("#out").onclick=()=>{ls.del("wms_user");user=null;editId=null;$("#app").hidden=true;$("#login").hidden=false;$("#nm").value=""};
+function start(){
+  $("#login").hidden=true;$("#app").hidden=false;$("#who").textContent=(isAdmin()?"👑 ":"🎓 ")+user.name;
+  $("#stWrap").hidden=!isAdmin();show("home");
+}
+
+/* ---------- greeting ---------- */
+function greeting(){
+  const h=new Date().getHours();
+  return h>=5&&h<12?["Good morning","☀️"]:h>=12&&h<17?["Good afternoon","🌤️"]:h>=17&&h<21?["Good evening","🌆"]:["Good night","🌙"];
+}
+function tick(){
+  if(!user)return;const g=greeting(),n=new Date();
+  $("#greet").textContent=g[1]+" "+g[0]+", "+user.name;
+  $("#clock").textContent=n.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · "+n.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+}
+setInterval(tick,30000);
+
+/* ---------- views ---------- */
+function show(v){
+  $$(".view").forEach(s=>s.hidden=s.id!=="v-"+v);
+  $$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v));
+  ({home:home,records:table,charts:charts,report:report})[v]();window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)show(b.dataset.go)});
+const totals=()=>({kg:recs.reduce((a,r)=>a+r.qty,0),p:recs.filter(r=>r.status==="Pending").length,c:recs.filter(r=>r.status==="Cleaned").length});
+const statHtml=()=>{const t=totals();return[[t.kg.toFixed(1)+" kg","Total waste"],[recs.length,"Records"],[t.p,"Pending"],[t.c,"Cleaned"]].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")};
+const miniTbl=list=>list.length?`<table><tr><th>Date &amp; time</th><th>Location</th><th>Type</th><th>Qty</th><th>Status</th></tr>${list.map(r=>`<tr><td>${fmt(r.ts)}</td><td>${esc(r.loc)}</td><td>${esc(r.type)}</td><td>${r.qty} kg</td><td><span class="badge ${r.status}">${r.status}</span></td></tr>`).join("")}</table>`:'<div class="empty">No records yet.</div>';
+const sorted=()=>[...recs].sort((a,b)=>new Date(b.ts)-new Date(a.ts));
+function home(){tick();$("#stats").innerHTML=statHtml();$("#recent").innerHTML=miniTbl(sorted().slice(0,4))}
+
+function table(){
+  const q=$("#q").value.trim().toLowerCase(),f=$("#fs").value;
+  const list=sorted().filter(r=>(!f||r.status===f)&&(!q||(r.loc+" "+r.type).toLowerCase().includes(q)));
+  if(!list.length){$("#tbl").innerHTML='<div class="empty">No matching records.</div>';return}
+  const ad=isAdmin();
+  $("#tbl").innerHTML=`<table><tr><th>Date &amp; time</th><th>Location</th><th>Type</th><th>Qty</th><th>Status</th><th>By</th>${ad?"<th>Actions</th>":""}</tr>`+list.map(r=>`<tr><td>${fmt(r.ts)}</td><td>${esc(r.loc)}</td><td>${esc(r.type)}</td><td>${r.qty} kg</td><td><span class="badge ${r.status}">${r.status}</span></td><td>${esc(r.by||"")}</td>${ad?`<td><button class="btn sm alt" data-a="edit" data-id="${r.id}">Edit</button> <button class="btn sm alt" data-a="tog" data-id="${r.id}">${r.status==="Pending"?"Mark cleaned":"Reopen"}</button> <button class="btn sm red" data-a="del" data-id="${r.id}">Delete</button></td>`:""}</tr>`).join("")+"</table>";
+}
+$("#q").oninput=$("#fs").onchange=table;
+$("#tbl").onclick=e=>{
+  const b=e.target.closest("[data-a]");if(!b||!isAdmin())return;
+  const id=+b.dataset.id,r=recs.find(x=>x.id===id);if(!r)return;
+  if(b.dataset.a==="tog"){r.status=r.status==="Pending"?"Cleaned":"Pending";save();table()}
+  else if(b.dataset.a==="del"){if(b.dataset.sure){recs=recs.filter(x=>x.id!==id);save();table()}else{b.dataset.sure=1;b.textContent="Sure?"}}
+  else{editId=id;$("#loc").value=r.loc;$("#typ").value=r.type;$("#qty").value=r.qty;$("#sts").value=r.status;$("#fTitle").textContent="Edit record";$("#save").textContent="Save changes";$("#cancel").hidden=false;window.scrollTo(0,0)}
+};
+function resetForm(){editId=null;$("#loc").value="";$("#qty").value="";$("#typ").selectedIndex=0;$("#sts").selectedIndex=0;$("#fTitle").textContent="Add waste record";$("#save").textContent="Submit";$("#cancel").hidden=true;$("#fErr").textContent=""}
+$("#cancel").onclick=resetForm;
+$("#save").onclick=()=>{
+  const loc=$("#loc").value.trim(),qty=parseFloat($("#qty").value);
+  if(!loc||!(qty>0)){$("#fErr").textContent="Please enter a location and a quantity above 0.";return}
+  if(editId){const r=recs.find(x=>x.id===editId);if(r){r.loc=loc;r.type=$("#typ").value;r.qty=qty;if(isAdmin())r.status=$("#sts").value}}
+  else recs.push({id:Date.now(),ts:new Date().toISOString(),loc,type:$("#typ").value,qty,status:"Pending",by:user.name});
+  save();resetForm();table();
+};
+
+function bars(el,map,unit){
+  const e=Object.entries(map).sort((a,b)=>b[1]-a[1]),m=Math.max(1,...e.map(x=>x[1]));
+  el.innerHTML=e.length?e.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><div class="track"><i style="width:${v/m*100}%"></i></div><b>${+v.toFixed(1)}${unit}</b></div>`).join(""):'<div class="empty">No data yet.</div>';
+}
+function charts(){
+  const by=k=>recs.reduce((m,r)=>(m[r[k]]=(m[r[k]]||0)+r.qty,m),{});
+  bars($("#c1"),by("type")," kg");bars($("#c2"),by("loc")," kg");
+  const t=totals();bars($("#c3"),{Pending:t.p,Cleaned:t.c},"");
+}
+
+/* ---------- report & export ---------- */
+function csvText(){
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  return ["Date,Time,Location,Waste Type,Quantity (kg),Status,Added By"].concat(sorted().map(r=>{const d=new Date(r.ts);return[d.toLocaleDateString("en-IN"),d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}),r.loc,r.type,r.qty,r.status,r.by||""].map(q).join(",")})).join("\n");
+}
+function report(){
+  $("#rMeta").textContent="Generated on "+fmt(new Date())+" by "+user.name;
+  $("#rStats").innerHTML=statHtml();$("#rTbl").innerHTML=miniTbl(sorted());
+  $("#note").textContent="";
+}
+$("#csv").onclick=async()=>{
+  try{
+    const d=await (window.claude&&window.claude.use?window.claude.use("downloads"):null);
+    if(!d){$("#note").textContent="Direct download is not available here. Use Copy CSV and paste it into Excel or Notepad.";return}
+    await d.save({filename:"campus-waste-report.csv",data:new Blob([csvText()],{type:"text/csv"})});
+  }catch(e){$("#note").textContent=e&&e.code==="declined"?"Download cancelled.":"Could not download. Use Copy CSV instead."}
+};
+$("#copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(csvText());$("#note").textContent="CSV copied. Paste it into Excel, Google Sheets or Notepad."}
+  catch(e){$("#note").textContent="Copy was blocked by the browser."}
+};
+$("#prt").onclick=()=>{try{window.print()}catch(e){$("#note").textContent="Printing is not available here. Open the page in a new tab and try again."}};
+
+if(user&&user.name)start();
+</script></body></html>
